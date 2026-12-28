@@ -1,0 +1,108 @@
+# AI-Powered Construction Material Marketplace
+
+Version 1 foundation for a construction material marketplace connecting buyers, suppliers, and administrators.
+
+## Approved documents
+
+- [`plan.md`](plan.md) — approved requirements and business rules.
+- [`implementation-plan.md`](implementation-plan.md) — approved phase-by-phase implementation plan.
+
+## Approved stack
+
+- Frontend: React + TypeScript, Tailwind CSS, shadcn/ui
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL + Drizzle ORM
+- Auth: JWT
+- Maps: OpenStreetMap
+- Distance: Haversine formula
+- Road travel time: OpenRouteService
+
+## Current status
+
+- **Phase 1:** repository foundation, API health endpoint, frontend shell, error/configuration conventions, and baseline tests.
+- **Phase 2:** PostgreSQL/Drizzle schema, initial migration, database client, seed framework, and schema tests.
+
+No authentication, catalog, order, payment, recommendation, or other business features are implemented yet.
+
+## Requirements
+
+- Node.js 20.19+ (project developed on Node 24)
+- npm 11+
+
+## Setup
+
+```bash
+cp .env.example .env
+npm install
+```
+
+`npm install` uses npm workspaces and installs both `client/` and `server/`.
+
+## Development
+
+Run the backend:
+
+```bash
+npm run dev:server
+```
+
+Run the frontend in a second terminal:
+
+```bash
+npm run dev:client
+```
+
+Or run both:
+
+```bash
+npm run dev
+```
+
+Default URLs:
+
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:4000/api/v1`
+- Health: `http://localhost:4000/api/v1/health`
+
+Vite proxies `/api` requests to the API server during development.
+
+## Database
+
+Phase 2 defines the complete Version 1 schema and one baseline migration in `server/src/db/migrations/`.
+
+The project uses **Neon Postgres only** as the managed PostgreSQL service. Neon Auth, AI Gateway, object storage, functions, and realtime are intentionally not part of Version 1.
+
+The server and Drizzle commands load environment files in this order:
+
+1. `.env.local`
+2. `.env`
+
+at the project root, and the same files under `server/` when running workspace commands. `DATABASE_URL` is the pooled runtime connection; `DATABASE_URL_UNPOOLED` is preferred for migrations and seeding.
+
+```bash
+npm run db:generate --workspace server
+npm run db:migrate --workspace server
+npm run db:seed --workspace server
+```
+
+The default system settings seeded in Phase 2 are:
+
+- delivery buffer: 30 minutes
+- fallback speed: 25 km/h
+- same-day cutoff: 18:00
+- notification retention: 90 days
+
+## Checks
+
+```bash
+npm run typecheck
+npm run build
+npm test
+npm run lint
+```
+
+## Notes
+
+- The API uses `/api/v1` as its prefix.
+- API responses use either `{ "data": ... }` or `{ "error": { "code", "message", "requestId" } }`.
+- Simulated email, payment, recommendation, and order features are intentionally not part of Phase 1 or Phase 2.

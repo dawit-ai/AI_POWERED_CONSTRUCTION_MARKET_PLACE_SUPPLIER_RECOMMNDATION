@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Runtime uploads (kept out of version control)
+server/uploads/private/
+server/uploads/public/
+!server/uploads/private/.gitkeep
+!server/uploads/public/.gitkeep
+.neon
