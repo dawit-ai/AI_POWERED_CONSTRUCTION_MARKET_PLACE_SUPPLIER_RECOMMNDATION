@@ -21,6 +21,7 @@ Version 1 foundation for a construction material marketplace connecting buyers, 
 
 - **Phase 1:** repository foundation, API health endpoint, frontend shell, error/configuration conventions, and baseline tests.
 - **Phase 2:** PostgreSQL/Drizzle schema, initial migration, database client, seed framework, and schema tests.
+- **Phase 3:** shared backend foundation — response/error conventions, request validation, authorization helpers, rate limiting, audit/email/storage/settings/scheduler services, plus frontend auth shell and error boundary.
 
 No authentication, catalog, order, payment, recommendation, or other business features are implemented yet.
 

@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler } from 'express';
+import { ZodError } from 'zod';
 import { AppError } from '../utils/app-error.js';
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
@@ -7,11 +8,21 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
     return;
   }
 
+  const isZodError = error instanceof ZodError;
   const isAppError = error instanceof AppError;
-  const statusCode = isAppError ? error.statusCode : 500;
-  const code = isAppError ? error.code : 'INTERNAL_SERVER_ERROR';
-  const message = isAppError ? error.message : 'An unexpected server error occurred.';
-  const requestId = res.locals.requestId as string | undefined;
+  const statusCode = isAppError ? error.statusCode : isZodError ? 422 : 500;
+  const code = isAppError
+    ? error.code
+    : isZodError
+      ? 'VALIDATION_ERROR'
+      : 'INTERNAL_SERVER_ERROR';
+  const message = isAppError
+    ? error.message
+    : isZodError
+      ? 'Request validation failed.'
+      : 'An unexpected server error occurred.';
+  const details = isAppError ? error.details : isZodError ? error.issues : undefined;
+  const requestId = res.locals.requestId;
 
   if (statusCode >= 500) {
     console.error(
@@ -30,7 +41,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
     error: {
       code,
       message,
-      ...(isAppError && error.details !== undefined ? { details: error.details } : {}),
+      ...(details !== undefined ? { details } : {}),
       requestId,
     },
   });
