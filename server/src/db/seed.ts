@@ -1,3 +1,4 @@
+import '../config/network.js';
 import { pathToFileURL } from 'node:url';
 import { loadEnvironmentFiles } from '../config/load-env.js';
 import { DEFAULT_SYSTEM_SETTINGS } from '../config/system-settings.js';

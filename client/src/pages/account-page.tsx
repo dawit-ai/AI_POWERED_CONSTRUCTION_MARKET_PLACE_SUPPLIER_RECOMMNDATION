@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/use-auth'
 
@@ -50,7 +50,44 @@ export function AccountPage() {
           )}
         </dl>
 
-        <div className="mt-6 border-t border-border pt-6">
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
+          {user.role === 'buyer' && (
+            <Button asChild>
+              <Link to="/buyer/profile">Open buyer profile</Link>
+            </Button>
+          )}
+          {user.role === 'supplier' && (
+            <>
+              <Button asChild>
+                <Link to="/supplier/profile">Open supplier profile</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/supplier/offers">Manage offers</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/supplier/proposals">Material proposals</Link>
+              </Button>
+            </>
+          )}
+          {user.role === 'admin' && (
+            <>
+              <Button asChild>
+                <Link to="/admin/catalog">Master catalog</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/admin/proposals">Material proposals</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/admin/suppliers">Supplier approvals</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/admin/users">User accounts</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/admin/audit">Audit logs</Link>
+              </Button>
+            </>
+          )}
           <Button type="button" variant="outline" onClick={() => void handleLogout()}>
             Sign out
           </Button>

@@ -1,5 +1,6 @@
-import { mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 
 export const UPLOAD_RULES = {
   business_license: {
@@ -23,6 +24,18 @@ export interface UploadValidationResult {
   valid: boolean;
   reason?: string;
 }
+
+export interface StoredFile {
+  storedPath: string;
+  fileSizeBytes: number;
+}
+
+const MIME_EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'application/pdf': 'pdf',
+  'image/webp': 'webp',
+};
 
 export function getStoragePaths(baseDir: string = process.cwd()): StoragePaths {
   return {
@@ -56,4 +69,48 @@ export function validateUpload(
   }
 
   return { valid: true };
+}
+
+export function savePrivateLicense(
+  paths: StoragePaths,
+  file: { buffer: Buffer; mimeType: string },
+): StoredFile {
+  ensureStorageDirectories(paths);
+  const extension = MIME_EXTENSIONS[file.mimeType] ?? 'bin';
+  const storedPath = `${randomUUID()}.${extension}`;
+  writeFileSync(resolve(paths.privateLicensesDir, storedPath), file.buffer);
+  return { storedPath, fileSizeBytes: file.buffer.length };
+}
+
+export function savePublicCatalogImage(
+  paths: StoragePaths,
+  file: { buffer: Buffer; mimeType: string },
+): StoredFile {
+  ensureStorageDirectories(paths);
+  const extension = MIME_EXTENSIONS[file.mimeType] ?? 'bin';
+  const storedPath = `${randomUUID()}.${extension}`;
+  writeFileSync(resolve(paths.publicCatalogDir, storedPath), file.buffer);
+  return { storedPath, fileSizeBytes: file.buffer.length };
+}
+
+export function resolvePrivateLicensePath(paths: StoragePaths, storedPath: string): string {
+  const target = resolve(paths.privateLicensesDir, storedPath);
+  const relativePath = relative(paths.privateLicensesDir, target);
+
+  if (relativePath.startsWith('..') || relativePath === '') {
+    throw new Error('Invalid private document path.');
+  }
+
+  return target;
+}
+
+export function resolvePublicCatalogPath(paths: StoragePaths, storedPath: string): string {
+  const target = resolve(paths.publicCatalogDir, storedPath);
+  const relativePath = relative(paths.publicCatalogDir, target);
+
+  if (relativePath.startsWith('..') || relativePath === '') {
+    throw new Error('Invalid public catalog path.');
+  }
+
+  return target;
 }

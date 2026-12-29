@@ -46,3 +46,19 @@ export function requireScope(scope: AuthScope): RequestHandler {
     next();
   };
 }
+
+export const requireApprovedSupplier: RequestHandler = (_req, res, next) => {
+  const auth = res.locals.auth;
+
+  if (!auth) {
+    next(new AppError(401, 'UNAUTHENTICATED', 'Authentication is required.'));
+    return;
+  }
+
+  if (auth.role !== 'supplier' || auth.supplierApprovalStatus !== 'approved') {
+    next(new AppError(403, 'SUPPLIER_NOT_APPROVED', 'Supplier approval is required.'));
+    return;
+  }
+
+  next();
+};

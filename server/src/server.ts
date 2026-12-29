@@ -1,3 +1,4 @@
+import './config/network.js';
 import { createApp } from './app.js';
 import { AuthService } from './auth/auth-service.js';
 import { JwtService } from './auth/jwt-service.js';

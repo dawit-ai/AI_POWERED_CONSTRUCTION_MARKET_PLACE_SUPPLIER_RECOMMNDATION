@@ -41,7 +41,10 @@ export function HomePage() {
             <Button asChild size="lg">
               <Link to="/register/buyer">Create buyer account</Link>
             </Button>
-            <Button type="button" size="lg" variant="outline" onClick={refresh}>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/catalog">Browse materials</Link>
+            </Button>
+            <Button type="button" size="lg" variant="ghost" onClick={refresh}>
               <RefreshCw className="size-4" aria-hidden="true" />
               Refresh API status
             </Button>

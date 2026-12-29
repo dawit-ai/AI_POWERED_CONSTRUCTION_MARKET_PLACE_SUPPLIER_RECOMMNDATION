@@ -1,3 +1,4 @@
+import './src/config/network.js';
 import { defineConfig } from 'drizzle-kit';
 import { loadEnvironmentFiles } from './src/config/load-env.js';
 

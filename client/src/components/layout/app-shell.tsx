@@ -25,6 +25,9 @@ export function AppShell() {
           </Link>
 
           <nav className="flex items-center gap-2" aria-label="Account navigation">
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/catalog">Catalog</Link>
+            </Button>
             {status === 'authenticated' && user ? (
               <>
                 <span className="hidden text-right text-xs leading-tight text-muted-foreground md:block">
@@ -33,6 +36,29 @@ export function AppShell() {
                   </span>
                   <span className="capitalize">{user.role}</span>
                 </span>
+                {user.role === 'buyer' && (
+                  <Button asChild variant="ghost" size="sm">
+                    <Link to="/buyer/profile">Profile</Link>
+                  </Button>
+                )}
+                {user.role === 'supplier' && (
+                  <>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/supplier/offers">Offers</Link>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/supplier/proposals">Proposals</Link>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/supplier/profile">Profile</Link>
+                    </Button>
+                  </>
+                )}
+                {user.role === 'admin' && (
+                  <Button asChild variant="ghost" size="sm">
+                    <Link to="/admin/catalog">Admin</Link>
+                  </Button>
+                )}
                 <Button asChild variant="ghost" size="sm">
                   <Link to="/account">
                     <UserRound className="size-4" aria-hidden="true" />

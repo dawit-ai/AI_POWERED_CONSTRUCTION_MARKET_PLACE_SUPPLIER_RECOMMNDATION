@@ -23,6 +23,8 @@ Version 1 foundation for a construction material marketplace connecting buyers, 
 - **Phase 2:** PostgreSQL/Drizzle schema, initial migration, database client, seed framework, and schema tests.
 - **Phase 3:** shared backend foundation — response/error conventions, request validation, authorization helpers, rate limiting, audit/email/storage/settings/scheduler services, plus frontend auth shell and error boundary.
 - **Phase 4:** JWT authentication — buyer/supplier registration, simulated email verification, login, refresh rotation, logout, password reset, lockout, auth pages, and protected account route.
+- **Phase 5:** role profiles, private business-license upload, supplier approval/rejection/resubmission, account suspension/reactivation/deactivation, fulfillment-access grants, audit logs, and admin review pages.
+- **Phase 6:** master material catalog, categories, admin catalog images, supplier material proposals, supplier offer management, archive/restore behavior, public catalog browsing, and active offer comparison.
 
 No authentication, catalog, order, payment, recommendation, or other business features are implemented yet.
 

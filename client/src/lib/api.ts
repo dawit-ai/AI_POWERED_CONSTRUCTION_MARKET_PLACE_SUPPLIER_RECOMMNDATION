@@ -103,11 +103,11 @@ async function refreshAccessToken(): Promise<string | null> {
   return refreshPromise
 }
 
-export async function apiRequest<T>(
+export async function apiFetch(
   path: string,
   init?: RequestInit,
   options: ApiRequestOptions = {},
-): Promise<T> {
+): Promise<Response> {
   let response = await performRequest(path, init, getAccessToken())
 
   if (
@@ -120,6 +120,16 @@ export async function apiRequest<T>(
       response = await performRequest(path, init, refreshedToken)
     }
   }
+
+  return response
+}
+
+export async function apiRequest<T>(
+  path: string,
+  init?: RequestInit,
+  options: ApiRequestOptions = {},
+): Promise<T> {
+  const response = await apiFetch(path, init, options)
 
   const payload = (await response.json().catch(() => null)) as
     | ApiSuccessPayload<T>
