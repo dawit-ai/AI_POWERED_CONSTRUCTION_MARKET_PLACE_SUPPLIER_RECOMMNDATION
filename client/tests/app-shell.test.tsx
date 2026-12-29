@@ -11,18 +11,37 @@ const healthPayload = {
   },
 }
 
+function mockFetch() {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+
+    if (url.includes('/auth/refresh')) {
+      return new Response(
+        JSON.stringify({
+          error: {
+            code: 'UNAUTHENTICATED',
+            message: 'A refresh token is required.',
+            requestId: 'test',
+          },
+        }),
+        { status: 401, headers: { 'Content-Type': 'application/json' } },
+      )
+    }
+
+    return new Response(JSON.stringify(healthPayload), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  })
+}
+
 describe('Phase 1 application shell', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
 
   it('renders the foundation overview and reads API health', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify(healthPayload), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      }),
-    )
+    const fetchSpy = mockFetch()
 
     render(<App />)
 
@@ -34,7 +53,7 @@ describe('Phase 1 application shell', () => {
       expect(screen.getByText('API connection ready')).toBeInTheDocument()
     })
 
-    expect(globalThis.fetch).toHaveBeenCalledWith(
+    expect(fetchSpy).toHaveBeenCalledWith(
       '/api/v1/health',
       expect.objectContaining({ credentials: 'include' }),
     )

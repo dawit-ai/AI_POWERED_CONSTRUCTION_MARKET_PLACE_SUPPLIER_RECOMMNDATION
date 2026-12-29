@@ -1,4 +1,5 @@
 import { CheckCircle2, RefreshCw, Server, TriangleAlert, Loader2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { useApiHealth } from '@/hooks/use-api-health'
 
@@ -25,7 +26,7 @@ export function HomePage() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
             <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Version 1 · Foundation
+            Version 1 · Account access
           </p>
           <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             The right materials.
@@ -37,16 +38,13 @@ export function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button type="button" size="lg" onClick={refresh}>
+            <Button asChild size="lg">
+              <Link to="/register/buyer">Create buyer account</Link>
+            </Button>
+            <Button type="button" size="lg" variant="outline" onClick={refresh}>
               <RefreshCw className="size-4" aria-hidden="true" />
               Refresh API status
             </Button>
-            <a
-              href="#foundation"
-              className="inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              View foundation details
-            </a>
           </div>
         </div>
 
@@ -109,29 +107,30 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
-              Phase 1 only
+              Account access
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              A clean foundation before marketplace features
+              Secure account flows for buyers and suppliers
             </h2>
             <p className="mt-3 text-muted-foreground">
-              This phase establishes the repository, API conventions, design system, and baseline
-              checks. Business workflows are intentionally deferred to later phases.
+              Registration, simulated email verification, password reset, locked sessions, and
+              role-aware authentication are now in place. Marketplace features are implemented in
+              later phases.
             </p>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <FoundationCard
-              title="Marketplace API"
-              description="Express + TypeScript API with /api/v1 prefix, health endpoint, request IDs, and a consistent error envelope."
+              title="Buyer and supplier registration"
+              description="Buyers activate through simulated email verification. Supplier accounts remain pending approval after verification."
             />
             <FoundationCard
-              title="Role-ready web shell"
-              description="React + TypeScript + Vite with Tailwind, shadcn/ui, routing, and a responsive application shell."
+              title="JWT sessions"
+              description="Short-lived access tokens stay in memory. Refresh tokens use secure HttpOnly cookies with rotation and revocation."
             />
             <FoundationCard
-              title="Safety rails"
-              description="Typed environment validation, CORS and cookie middleware, security headers, and baseline tests before feature work."
+              title="Simulated email"
+              description="Verification and password-reset links are shown in the development demo interface instead of external SMTP."
             />
           </div>
         </div>

@@ -8,10 +8,10 @@ function AuthProbe() {
   return <p>{`${status}:${user?.role ?? 'none'}`}</p>
 }
 
-describe('Phase 3 auth context shell', () => {
+describe('Phase 4 auth context', () => {
   it('starts anonymous without an initial user', () => {
     render(
-      <AuthProvider>
+      <AuthProvider autoRefresh={false}>
         <AuthProbe />
       </AuthProvider>,
     )
@@ -19,10 +19,16 @@ describe('Phase 3 auth context shell', () => {
     expect(screen.getByText('anonymous:none')).toBeInTheDocument()
   })
 
-  it('exposes an authenticated shell user when provided', () => {
+  it('exposes an authenticated user when provided', () => {
     render(
       <AuthProvider
-        initialUser={{ id: 'user-1', email: 'buyer@example.com', role: 'buyer' }}
+        initialUser={{
+          id: 'user-1',
+          email: 'buyer@example.com',
+          role: 'buyer',
+          accountStatus: 'active',
+          emailVerifiedAt: '2026-12-29T00:00:00.000Z',
+        }}
       >
         <AuthProbe />
       </AuthProvider>,

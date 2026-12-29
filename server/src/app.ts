@@ -7,6 +7,7 @@ import { notFoundHandler } from './middleware/not-found.js';
 import { requestId } from './middleware/request-id.js';
 import { requestLogger } from './middleware/request-logger.js';
 import { createApiRouter } from './routes/index.js';
+import type { AppDependencies } from './types/app-dependencies.js';
 
 export interface AppConfig {
   apiPrefix: string;
@@ -14,7 +15,7 @@ export interface AppConfig {
   logRequests?: boolean;
 }
 
-export function createApp(config: AppConfig): Express {
+export function createApp(config: AppConfig, dependencies: AppDependencies = {}): Express {
   const app = express();
 
   app.disable('x-powered-by');
@@ -34,7 +35,7 @@ export function createApp(config: AppConfig): Express {
     app.use(requestLogger);
   }
 
-  app.use(config.apiPrefix, createApiRouter());
+  app.use(config.apiPrefix, createApiRouter(dependencies, config.apiPrefix));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

@@ -1,11 +1,15 @@
-import { HardHat } from 'lucide-react'
+import { HardHat, LogOut, UserRound } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/features/auth/use-auth'
 
 export function AppShell() {
+  const { status, user, logout } = useAuth()
+
   return (
     <div className="flex min-h-svh flex-col">
       <header className="sticky top-0 z-20 border-b border-border/80 bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3" aria-label="Construction Marketplace home">
             <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <HardHat className="size-5" aria-hidden="true" />
@@ -20,9 +24,39 @@ export function AppShell() {
             </span>
           </Link>
 
-          <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-            Phase 1 foundation
-          </span>
+          <nav className="flex items-center gap-2" aria-label="Account navigation">
+            {status === 'authenticated' && user ? (
+              <>
+                <span className="hidden text-right text-xs leading-tight text-muted-foreground md:block">
+                  <span className="block max-w-48 truncate font-medium text-foreground">
+                    {user.email}
+                  </span>
+                  <span className="capitalize">{user.role}</span>
+                </span>
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/account">
+                    <UserRound className="size-4" aria-hidden="true" />
+                    Account
+                  </Link>
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={() => void logout()}>
+                  <LogOut className="size-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </Button>
+              </>
+            ) : status === 'loading' ? (
+              <span className="text-xs text-muted-foreground">Checking session…</span>
+            ) : (
+              <>
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/login">Sign in</Link>
+                </Button>
+                <Button asChild size="sm">
+                  <Link to="/register/buyer">Create account</Link>
+                </Button>
+              </>
+            )}
+          </nav>
         </div>
       </header>
 
