@@ -37,9 +37,17 @@ export function AppShell() {
                   <span className="capitalize">{user.role}</span>
                 </span>
                 {user.role === 'buyer' && (
-                  <Button asChild variant="ghost" size="sm">
-                    <Link to="/buyer/profile">Profile</Link>
-                  </Button>
+                  <>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/buyer/recommendations">Recommendations</Link>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/buyer/addresses">Addresses</Link>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/buyer/profile">Profile</Link>
+                    </Button>
+                  </>
                 )}
                 {user.role === 'supplier' && (
                   <>
@@ -48,6 +56,9 @@ export function AppShell() {
                     </Button>
                     <Button asChild variant="ghost" size="sm">
                       <Link to="/supplier/proposals">Proposals</Link>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <Link to="/supplier/location">Location</Link>
                     </Button>
                     <Button asChild variant="ghost" size="sm">
                       <Link to="/supplier/profile">Profile</Link>

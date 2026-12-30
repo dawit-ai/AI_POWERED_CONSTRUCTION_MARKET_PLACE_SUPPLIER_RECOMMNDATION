@@ -18,3 +18,9 @@ export const updateSupplierProfileSchema = z.object({
   deliveryFee: z.number().nonnegative(),
   freeDeliveryThreshold: z.number().nonnegative().nullable(),
 });
+
+export const updateSupplierLocationSchema = z.object({
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  maxDeliveryRadiusKm: z.number().positive().nullable(),
+});

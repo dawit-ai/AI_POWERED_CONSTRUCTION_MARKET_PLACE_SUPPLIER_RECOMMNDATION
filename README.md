@@ -13,7 +13,7 @@ Version 1 foundation for a construction material marketplace connecting buyers, 
 - Backend: Node.js + Express + TypeScript
 - Database: PostgreSQL + Drizzle ORM
 - Auth: JWT
-- Maps: OpenStreetMap
+- Maps: Google Maps JavaScript API using the Google Maps Demo Key (prototype-only; 100 requests/day per supported API)
 - Distance: Haversine formula
 - Road travel time: OpenRouteService
 
@@ -25,6 +25,8 @@ Version 1 foundation for a construction material marketplace connecting buyers, 
 - **Phase 4:** JWT authentication — buyer/supplier registration, simulated email verification, login, refresh rotation, logout, password reset, lockout, auth pages, and protected account route.
 - **Phase 5:** role profiles, private business-license upload, supplier approval/rejection/resubmission, account suspension/reactivation/deactivation, fulfillment-access grants, audit logs, and admin review pages.
 - **Phase 6:** master material catalog, categories, admin catalog images, supplier material proposals, supplier offer management, archive/restore behavior, public catalog browsing, and active offer comparison.
+- **Phase 7:** buyer address book with Google Maps pin picker and browser geolocation, one-default-address rule, supplier base location and delivery-radius settings, Haversine distance utility, and address snapshot helper.
+- **Phase 8:** explainable five-factor recommendation engine with eligibility filtering, min-max scoring, stock-coverage scale, rating fallback, supplier rating exclusion rules, recommendation UI, and a disabled public endpoint until Phase 9 routing is integrated.
 
 No authentication, catalog, order, payment, recommendation, or other business features are implemented yet.
 
@@ -95,6 +97,18 @@ The default system settings seeded in Phase 2 are:
 - fallback speed: 25 km/h
 - same-day cutoff: 18:00
 - notification retention: 90 days
+
+## Google Maps Demo Key
+
+The map picker uses the Google Maps Demo Key, not a billed production key. Supported demo features used here are map rendering, advanced markers, and click events with `DEMO_MAP_ID`.
+
+Set in the root `.env.local`:
+
+```bash
+VITE_GOOGLE_MAPS_DEMO_KEY=your_demo_key_here
+```
+
+`VITE_GOOGLE_MAPS_API_KEY` remains accepted as a legacy alias. The Demo Key is for prototyping only and currently allows 100 requests per day per supported API. Moving to production requires a billed Google Maps Platform key.
 
 ## Checks
 

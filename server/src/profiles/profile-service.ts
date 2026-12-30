@@ -35,6 +35,12 @@ export interface UpdateSupplierProfileInput {
   freeDeliveryThreshold: number | null;
 }
 
+export interface UpdateSupplierLocationInput {
+  latitude: number;
+  longitude: number;
+  maxDeliveryRadiusKm: number | null;
+}
+
 export interface SupplierProfileView {
   userId: string;
   ownerName: string;
@@ -217,6 +223,30 @@ export async function updateSupplierProfile(
       deliveryFee: String(input.deliveryFee),
       freeDeliveryThreshold:
         input.freeDeliveryThreshold === null ? null : String(input.freeDeliveryThreshold),
+      updatedAt: new Date(),
+    })
+    .where(eq(supplierProfiles.userId, supplierId))
+    .returning();
+
+  if (!profile) {
+    throw new AppError(404, 'PROFILE_NOT_FOUND', 'Supplier profile not found.');
+  }
+
+  return toSupplierProfileView(profile);
+}
+
+export async function updateSupplierLocation(
+  db: Database,
+  supplierId: string,
+  input: UpdateSupplierLocationInput,
+): Promise<SupplierProfileView> {
+  const [profile] = await db
+    .update(supplierProfiles)
+    .set({
+      latitude: String(input.latitude),
+      longitude: String(input.longitude),
+      maxDeliveryRadiusKm:
+        input.maxDeliveryRadiusKm === null ? null : String(input.maxDeliveryRadiusKm),
       updatedAt: new Date(),
     })
     .where(eq(supplierProfiles.userId, supplierId))

@@ -113,6 +113,17 @@ export function updateSupplierProfile(input: UpdateSupplierProfileInput) {
   })
 }
 
+export function updateSupplierLocation(input: {
+  latitude: number
+  longitude: number
+  maxDeliveryRadiusKm: number | null
+}) {
+  return apiRequest<{ profile: SupplierProfile }>('/suppliers/me/location', {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  })
+}
+
 export function uploadSupplierLicense(file: File) {
   const formData = new FormData()
   formData.append('license', file)

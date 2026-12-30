@@ -52,9 +52,17 @@ export function AccountPage() {
 
         <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
           {user.role === 'buyer' && (
-            <Button asChild>
-              <Link to="/buyer/profile">Open buyer profile</Link>
-            </Button>
+            <>
+              <Button asChild>
+                <Link to="/buyer/profile">Open buyer profile</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/buyer/addresses">Delivery addresses</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/buyer/recommendations">Find suppliers</Link>
+              </Button>
+            </>
           )}
           {user.role === 'supplier' && (
             <>
@@ -66,6 +74,9 @@ export function AccountPage() {
               </Button>
               <Button asChild variant="outline">
                 <Link to="/supplier/proposals">Material proposals</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/supplier/location">Business location</Link>
               </Button>
             </>
           )}

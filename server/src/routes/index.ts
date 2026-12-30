@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { createBuyerAddressRouter } from '../addresses/address.routes.js';
 import { createAdminRouter } from '../admin/admin.routes.js';
 import { createAuthenticate } from '../auth/authenticate.js';
 import { createAuthRouter } from '../auth/auth.routes.js';
@@ -12,6 +13,7 @@ import {
   createBuyerProfileRouter,
   createSupplierProfileRouter,
 } from '../profiles/profile.routes.js';
+import { createRecommendationRouter } from '../recommendations/recommendation.routes.js';
 import { getStoragePaths } from '../services/storage-service.js';
 import type { AppDependencies } from '../types/app-dependencies.js';
 import { healthRouter } from './health.js';
@@ -44,10 +46,18 @@ export function createApiRouter(
     const profileOptions = { db: dependencies.db, authenticate, storagePaths };
     const catalogOptions = { db: dependencies.db, authenticate, storagePaths };
     router.use('/buyers', createBuyerProfileRouter(profileOptions));
+    router.use('/buyers', createBuyerAddressRouter({ db: dependencies.db, authenticate }));
     router.use('/suppliers', createSupplierProfileRouter(profileOptions));
     router.use('/suppliers', createSupplierCatalogRouter(catalogOptions));
     router.use('/catalog', createPublicCatalogRouter(catalogOptions));
     router.use('/admin/catalog', createAdminCatalogRouter(catalogOptions));
+    router.use(
+      '/recommendations',
+      createRecommendationRouter({
+        service: dependencies.recommendationService,
+        authenticate,
+      }),
+    );
     router.use(
       '/admin',
       createAdminRouter({ db: dependencies.db, authenticate, storagePaths }),

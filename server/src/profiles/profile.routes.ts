@@ -13,9 +13,14 @@ import {
   resubmitSupplierProfile,
   saveSupplierLicense,
   updateBuyerProfile,
+  updateSupplierLocation,
   updateSupplierProfile,
 } from './profile-service.js';
-import { updateBuyerProfileSchema, updateSupplierProfileSchema } from './profile.schemas.js';
+import {
+  updateBuyerProfileSchema,
+  updateSupplierLocationSchema,
+  updateSupplierProfileSchema,
+} from './profile.schemas.js';
 
 interface ProfileRouterOptions {
   db: Database;
@@ -75,6 +80,16 @@ export function createSupplierProfileRouter(options: ProfileRouterOptions): Rout
     asyncHandler(async (_req, res) => {
       const input = getValidated<Parameters<typeof updateSupplierProfile>[2]>(res, 'body');
       const profile = await updateSupplierProfile(db, res.locals.auth!.userId, input);
+      res.json(successResponse({ profile }));
+    }),
+  );
+
+  router.patch(
+    '/me/location',
+    validateRequest({ body: updateSupplierLocationSchema }),
+    asyncHandler(async (_req, res) => {
+      const input = getValidated<Parameters<typeof updateSupplierLocation>[2]>(res, 'body');
+      const profile = await updateSupplierLocation(db, res.locals.auth!.userId, input);
       res.json(successResponse({ profile }));
     }),
   );
